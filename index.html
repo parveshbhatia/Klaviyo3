@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Klaviyo — Selected Work · Genes Lecoanet Hemant (UAE)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+  :root{--ivory:#FBFAF6;--paper:#F4EFE3;--gold:#B8902E;--gold-soft:#C8A24B;--gold-pale:#E8D9AE;--ink:#1C1A16;--ash:#8A8275;--line:#E4DCC8;}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;overflow:hidden}
+  body{background:radial-gradient(125% 120% at 50% 0%,#FFFDF8 0%,#FBFAF6 46%,#F2EBDA 120%);color:var(--ink);font-family:'Jost',sans-serif;font-weight:300;-webkit-font-smoothing:antialiased}
+
+  #deck{position:relative;z-index:2;height:100vh;width:100vw;overflow:hidden;perspective:1900px}
+  #track{position:relative;height:100%;width:100%;transform-style:preserve-3d}
+  .slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:7vh 8vw;backface-visibility:hidden;will-change:transform,opacity;opacity:0;transition:transform 1.05s cubic-bezier(.62,.03,.2,1),opacity .9s ease}
+
+  .eyebrow{font-family:'Jost';font-weight:500;font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:1.3rem;display:flex;align-items:center;gap:.9rem}
+  .eyebrow::before{content:"";width:34px;height:1px;background:var(--gold)}
+  h1{font-family:'Cormorant Garamond';font-weight:500;line-height:1.02;letter-spacing:-.01em}
+  h2{font-family:'Cormorant Garamond';font-weight:500;font-size:clamp(2rem,3.8vw,3.2rem);line-height:1.05;letter-spacing:-.01em;margin-bottom:1.1rem}
+  .lede{font-size:clamp(.98rem,1.4vw,1.15rem);color:var(--ash);max-width:42ch;line-height:1.7}
+  .gold-word{color:var(--gold);font-style:italic}
+
+  /* Cover */
+  .cover h1{font-size:clamp(2.6rem,6.6vw,5.4rem)}
+  .cover .sig{margin-top:2.4rem;display:flex;align-items:center;gap:1.1rem}
+  .cover .sig .nm{font-family:'Cormorant Garamond';font-size:1.5rem;font-style:italic}
+  .cover .sig .rule{width:46px;height:1px;background:var(--gold)}
+  .cover .sub{margin-top:.4rem;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ash)}
+  .cover .meta{margin-top:2.6rem;display:flex;gap:2.4rem;flex-wrap:wrap}
+  .cover .meta div{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ash)}
+  .cover .meta b{display:block;font-family:'Cormorant Garamond';font-size:1.4rem;font-style:italic;color:var(--gold);text-transform:none;letter-spacing:0;margin-top:.3rem}
+
+  /* Case study two-column */
+  .case{flex-direction:row;align-items:center;gap:3.4vw}
+  .case .copy{flex:0 0 38%;max-width:480px}
+  .case .visual{flex:1;height:80vh;position:relative;min-width:0}
+  .tagline{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:.4rem}
+  .did{list-style:none;margin-top:.4rem}
+  .did li{position:relative;padding:.55rem 0 .55rem 1.4rem;border-top:1px solid var(--line);font-size:.95rem;color:var(--ink);line-height:1.5}
+  .did li:first-child{border-top:0}
+  .did li::before{content:"—";position:absolute;left:0;color:var(--gold)}
+  .results{display:flex;gap:2.2rem;margin-top:1.8rem}
+  .results .r .v{font-family:'Cormorant Garamond';font-size:2.2rem;color:var(--gold);line-height:1}
+  .results .r .l{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ash);margin-top:.3rem}
+
+  /* Screenshot frame */
+  .shot{height:80vh;border:1px solid var(--line);border-radius:2px;overflow:hidden;background:linear-gradient(180deg,#fff,#F6F1E5);position:relative;display:flex;align-items:center;justify-content:center;box-shadow:0 30px 60px -40px rgba(120,95,30,.4)}
+  .shot img{width:100%;height:100%;object-fit:cover;object-position:top center}
+  .ph{position:absolute;inset:18px;border:1.5px dashed var(--gold-soft);border-radius:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;text-align:center;padding:2rem}
+  .ph .ico{font-family:'Cormorant Garamond';font-style:italic;font-size:2.4rem;color:var(--gold)}
+  .ph .t{font-family:'Cormorant Garamond';font-size:1.4rem;color:var(--ink)}
+  .ph .f{font-size:.74rem;letter-spacing:.06em;color:var(--ash)}
+  .ph .f code{font-family:monospace;color:var(--gold);background:#FBF5E6;padding:.1rem .45rem;border-radius:3px}
+
+  #flow3d{width:100%;height:80vh;display:block}
+  .hint{position:absolute;bottom:.6rem;left:50%;transform:translateX(-50%);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ash);opacity:.8}
+
+  #frame{position:fixed;inset:0;z-index:3;pointer-events:none}
+  .corner{position:absolute;width:46px;height:46px;border:1px solid var(--gold);opacity:.55}
+  .corner.tl{top:34px;left:34px;border-right:0;border-bottom:0}.corner.tr{top:34px;right:34px;border-left:0;border-bottom:0}
+  .corner.bl{bottom:34px;left:34px;border-right:0;border-top:0}.corner.br{bottom:34px;right:34px;border-left:0;border-top:0}
+
+  #nav{position:fixed;z-index:5;bottom:38px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:1.4rem}
+  .arrow{width:42px;height:42px;border-radius:50%;border:1px solid var(--gold);background:rgba(251,250,246,.7);backdrop-filter:blur(4px);cursor:pointer;color:var(--gold);font-size:1rem;display:flex;align-items:center;justify-content:center;transition:.25s}
+  .arrow:hover{background:var(--gold);color:#fff}
+  .arrow:disabled{opacity:.25;cursor:default}.arrow:disabled:hover{background:rgba(251,250,246,.7);color:var(--gold)}
+  .dots{display:flex;gap:.6rem}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--line);cursor:pointer;transition:.3s}
+  .dot.active{background:var(--gold);transform:scale(1.35)}
+  #counter{position:fixed;z-index:5;top:40px;right:46px;font-family:'Cormorant Garamond';font-size:1rem;color:var(--ash);pointer-events:none}
+  #counter b{color:var(--gold);font-style:italic;font-weight:500}
+  #brand{position:fixed;z-index:5;top:40px;left:46px;font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ash);pointer-events:none}
+
+  @media (max-width:860px){
+    .slide{padding:9vh 8vw}.case{flex-direction:column;gap:1.4rem}.case .copy{flex:none;max-width:none}
+    .case .visual,.shot,#flow3d{height:44vh}.corner{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div id="brand">Klaviyo · Selected Work</div>
+<div id="counter"><b id="cnum">01</b> / 05</div>
+
+<div id="deck">
+  <div id="track">
+
+    <!-- 01 COVER -->
+    <section class="slide cover">
+      <div class="eyebrow">Genes Lecoanet Hemant · UAE</div>
+      <h1>Klaviyo work,<br><span class="gold-word">in practice</span></h1>
+      <div class="sig"><span class="rule"></span><span class="nm">Parvesh Bhatia</span></div>
+      <div class="sub">Selected flows, campaigns &amp; templates · geneslecoanethemant.ae</div>
+      <div class="meta">
+        <div>Brand<b>French luxury menswear</b></div>
+        <div>Market<b>UAE · EN &amp; Arabic</b></div>
+        <div>Stack<b>Shopify · Klaviyo</b></div>
+      </div>
+    </section>
+
+    <!-- 02 WELCOME / LIFECYCLE FLOW (3D) -->
+    <section class="slide case">
+      <div class="copy">
+        <div class="eyebrow">Flow · Sample 01</div>
+        <div class="tagline">Welcome &amp; lifecycle</div>
+        <h2>The subscriber welcome flow</h2>
+        <ul class="did">
+          <li>Triggered on sign-up from the on-site and footer capture forms.</li>
+          <li>Opens with the brand story and the signup offer, paced over a few days.</li>
+          <li>Conditional split so first-time buyers stop seeing the welcome offer.</li>
+          <li>Built bilingual — English and Arabic versions for the UAE audience.</li>
+        </ul>
+        <div class="results">
+          <div class="r"><div class="v">[ &nbsp; ]</div><div class="l">Open rate</div></div>
+          <div class="r"><div class="v">[ &nbsp; ]</div><div class="l">Flow revenue</div></div>
+        </div>
+      </div>
+      <div class="visual">
+        <canvas id="flow3d"></canvas>
+        <div class="hint">Drag to rotate the flow</div>
+      </div>
+    </section>
+
+    <!-- 03 ABANDONED CHECKOUT -->
+    <section class="slide case">
+      <div class="copy">
+        <div class="eyebrow">Flow · Sample 02</div>
+        <div class="tagline">Recovery</div>
+        <h2>Abandoned checkout</h2>
+        <ul class="did">
+          <li>Three-email sequence — reminder at 1h, reassurance at 24h, nudge at 48h.</li>
+          <li>Held any incentive to the final email to protect the luxury positioning.</li>
+          <li>Reassurance built around Aramex delivery and returns confidence.</li>
+          <li>Exits the moment a customer completes the purchase.</li>
+        </ul>
+        <div class="results">
+          <div class="r"><div class="v">[ &nbsp; ]</div><div class="l">Recovery rate</div></div>
+          <div class="r"><div class="v">[ &nbsp; ]</div><div class="l">Revenue / recipient</div></div>
+        </div>
+      </div>
+      <div class="visual">
+        <div class="shot">
+          <img src="assets/abandoned-flow.png" alt="Abandoned checkout flow" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="ph" style="display:none">
+            <div class="ico">&#10070;</div>
+            <div class="t">Your abandoned-checkout screenshot</div>
+            <div class="f">add image to repo as <code>assets/abandoned-flow.png</code></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 SEASONAL CAMPAIGN -->
+    <section class="slide case">
+      <div class="copy">
+        <div class="eyebrow">Campaign · Sample 03</div>
+        <div class="tagline">Seasonal launch</div>
+        <h2>SS26 Drop 1 push</h2>
+        <ul class="did">
+          <li>Briefed and built the launch campaign for the new-season drop.</li>
+          <li>Framed as an exclusive arrival, not a discount — on-brand for luxury.</li>
+          <li>Sent to engaged and high-value segments, not the whole list.</li>
+          <li>Coordinated with the wider Meta Ads push for a consistent message.</li>
+        </ul>
+        <div class="results">
+          <div class="r"><div class="v">[ &nbsp; ]</div><div class="l">Click rate</div></div>
+          <div class="r"><div class="v">[ &nbsp; ]</div><div class="l">Attributed revenue</div></div>
+        </div>
+      </div>
+      <div class="visual">
+        <div class="shot">
+          <img src="assets/campaign-ss26.png" alt="SS26 campaign email" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="ph" style="display:none">
+            <div class="ico">&#10070;</div>
+            <div class="t">Your SS26 campaign email</div>
+            <div class="f">add image to repo as <code>assets/campaign-ss26.png</code></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 BILINGUAL TEMPLATE -->
+    <section class="slide case">
+      <div class="copy">
+        <div class="eyebrow">Template · Sample 04</div>
+        <div class="tagline">Craft · EN &amp; Arabic</div>
+        <h2>Bilingual email template</h2>
+        <ul class="did">
+          <li>One brand template adapted for English and right-to-left Arabic.</li>
+          <li>Drag-and-drop blocks plus hand-edited HTML/CSS for custom sections.</li>
+          <li>Dynamic product blocks so recommendations render per recipient.</li>
+          <li>Mobile-responsive and tested across Gmail and Outlook before launch.</li>
+        </ul>
+      </div>
+      <div class="visual">
+        <div class="shot">
+          <img src="assets/template-bilingual.png" alt="Bilingual template" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="ph" style="display:none">
+            <div class="ico">&#10070;</div>
+            <div class="t">Your EN / Arabic template</div>
+            <div class="f">add image to repo as <code>assets/template-bilingual.png</code></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<div id="frame"><span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span></div>
+
+<div id="nav">
+  <button class="arrow" id="prev" aria-label="Previous">&#8592;</button>
+  <div class="dots" id="dots"></div>
+  <button class="arrow" id="next" aria-label="Next">&#8594;</button>
+</div>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')],total=slides.length;
+const dotsEl=document.getElementById('dots'),cnum=document.getElementById('cnum');
+let i=0;
+slides.forEach((_,k)=>{const d=document.createElement('span');d.className='dot'+(k===0?' active':'');d.onclick=()=>go(k);dotsEl.appendChild(d);});
+const dots=[...dotsEl.children];
+function place(){
+  slides.forEach((s,k)=>{const off=k-i;let t,o,pe,z;
+    if(off===0){t='translateX(0) translateZ(0) rotateY(0deg)';o=1;pe='auto';z=3;}
+    else if(off>0){t='translateX(62%) translateZ(-560px) rotateY(-34deg)';o=0;pe='none';z=1;}
+    else{t='translateX(-62%) translateZ(-560px) rotateY(34deg)';o=0;pe='none';z=1;}
+    s.style.transform=t;s.style.opacity=o;s.style.pointerEvents=pe;s.style.zIndex=z;});
+}
+function go(n){i=Math.max(0,Math.min(total-1,n));place();
+  dots.forEach((d,k)=>d.classList.toggle('active',k===i));
+  cnum.textContent=String(i+1).padStart(2,'0');
+  document.getElementById('prev').disabled=i===0;document.getElementById('next').disabled=i===total-1;}
+document.getElementById('prev').onclick=()=>go(i-1);
+document.getElementById('next').onclick=()=>go(i+1);
+window.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown')go(i+1);if(e.key==='ArrowLeft'||e.key==='PageUp')go(i-1);});
+go(0);
+
+/* 3D flow (static — drag to inspect) */
+(function(){
+  const cv=document.getElementById('flow3d');
+  const renderer=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  const scene=new THREE.Scene();
+  const cam=new THREE.PerspectiveCamera(42,1,.1,100);cam.position.set(0,1.4,17);
+  scene.add(new THREE.HemisphereLight(0xffffff,0xcdaf6e,1.0));
+  const dl=new THREE.DirectionalLight(0xffffff,1.1);dl.position.set(6,9,8);scene.add(dl);
+  const pl=new THREE.PointLight(0xffe6a8,0.9,60);pl.position.set(-8,4,6);scene.add(pl);
+  const group=new THREE.Group();scene.add(group);group.rotation.x=0.12;
+  const labels=['Sign-up','Welcome','Wait 2 days','Brand story','Offer reminder'];
+  const xs=[-7.2,-3.6,0,3.6,7.2],ys=[1.6,-1.0,1.4,-1.0,1.6],zs=[0,1.4,-1.4,1.4,0],nodes=[];
+  const gold=new THREE.MeshStandardMaterial({color:0xC2992F,metalness:.65,roughness:.32,emissive:0x4a380f,emissiveIntensity:.35});
+  const goldHot=new THREE.MeshStandardMaterial({color:0xD8B45A,metalness:.55,roughness:.3,emissive:0x6b5018,emissiveIntensity:.5});
+  function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+  function makeLabel(t){const c=document.createElement('canvas');c.width=512;c.height=160;const x=c.getContext('2d');
+    x.fillStyle='rgba(251,250,246,0.96)';rr(x,16,30,480,100,26);x.fill();x.lineWidth=3;x.strokeStyle='#B8902E';rr(x,16,30,480,100,26);x.stroke();
+    x.fillStyle='#1C1A16';x.font='600 50px Jost, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(t,256,82);
+    const tex=new THREE.CanvasTexture(c);tex.anisotropy=4;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true}));sp.scale.set(3.4,1.06,1);return sp;}
+  for(let k=0;k<5;k++){const isMsg=k===1||k===3||k===4;
+    const geo=isMsg?new THREE.BoxGeometry(1.5,1.05,1.5):new THREE.SphereGeometry(.82,32,32);
+    const mesh=new THREE.Mesh(geo,k%2?goldHot:gold);mesh.position.set(xs[k],ys[k],zs[k]);group.add(mesh);
+    const lab=makeLabel(labels[k]);lab.position.set(xs[k],ys[k]+1.6,zs[k]);group.add(lab);nodes.push(mesh);}
+  const curve=new THREE.CatmullRomCurve3(nodes.map(n=>n.position.clone()));
+  group.add(new THREE.Mesh(new THREE.TubeGeometry(curve,120,.075,10,false),new THREE.MeshStandardMaterial({color:0xC8A24B,metalness:.4,roughness:.4,emissive:0x8a6a1e,emissiveIntensity:.45})));
+  function size(){const w=cv.clientWidth||cv.parentElement.clientWidth,h=cv.clientHeight||cv.parentElement.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+  size();addEventListener('resize',size);setTimeout(size,400);
+  let targetRot=-0.32,curRot=-0.32,dragging=false,lastX=0;cv.style.cursor='grab';
+  cv.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;cv.style.cursor='grabbing';cv.setPointerCapture(e.pointerId);});
+  cv.addEventListener('pointermove',e=>{if(dragging){const dx=e.clientX-lastX;lastX=e.clientX;targetRot+=dx*0.006;}});
+  cv.addEventListener('pointerup',()=>{dragging=false;cv.style.cursor='grab';});
+  (function loop(){requestAnimationFrame(loop);curRot+=(targetRot-curRot)*0.09;group.rotation.y=curRot;renderer.render(scene,cam);})();
+})();
+</script>
+</body>
+</html>
